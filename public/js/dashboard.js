@@ -21,7 +21,7 @@ function draw(first){const c=k=>data.filter(x=>x.status===k).length,rate=data.le
  <p class="text-sm mt-1"><a class="g underline" href="https://wa.me/${esc(l.phone.replace(/\D/g,''))}" target="_blank" rel="noopener">${esc(l.phone)}</a> · ${esc(l.service)} · ${new Date(l.date).toLocaleString('fr-FR')}</p>
  <p class="mute mt-2">${esc(l.message)}</p><div class="flex gap-3 items-center mt-3"><select data-id="${l.id}" class="bg-[#0b0f0c] border border-white/10 rounded-lg px-3 py-2">${Object.entries(L).map(([k,v])=>`<option value="${k}" ${l.status===k?'selected':''}>${v}</option>`).join('')}</select><button data-del="${l.id}" class="text-red-400 text-sm">Supprimer</button></div></div>`).join(''):'<p class="py-10 text-center mute">Aucune demande pour le moment.</p>';
  $$('.tab').forEach(t=>t.classList.toggle('bg-white/5',t.dataset.f===f))}
-document.addEventListener('click',async e=>{const t=e.target;if(t.dataset.f){f=t.dataset.f;$('#clientsPanel').classList.add('hidden');$('#teamPanel').classList.add('hidden');draw()}
+document.addEventListener('click',async e=>{const t=e.target;if(t.dataset.f){closeDrawer();f=t.dataset.f;$('#clientsPanel').classList.add('hidden');$('#teamPanel').classList.add('hidden');draw()}
  if(t.dataset.del&&confirm('Supprimer cette demande ?')){const row=$('#r'+t.dataset.del);row.classList.add('row-out');await api('/api/leads/'+t.dataset.del,{method:'DELETE'});setTimeout(()=>{data=data.filter(x=>x.id!=t.dataset.del);draw();toast('Supprimée')},350)}});
 document.addEventListener('change',async e=>{const id=e.target.dataset.id;if(!id)return;await api('/api/leads/'+id,{method:'PATCH',body:JSON.stringify({status:e.target.value})});data.find(x=>x.id==id).status=e.target.value;draw();toast('Statut mis à jour')});
 $('#q').addEventListener('input',e=>{q=e.target.value.toLowerCase();draw()});
@@ -34,7 +34,7 @@ function drawClients(){const el=$('#clientsList');el.innerHTML=clients.length?cl
 $('#cf').addEventListener('submit',async e=>{e.preventDefault();const name=$('#cn').value.trim(),url=$('#cu').value.trim(),desc=$('#cd').value.trim(),thumb=$('#cth').value.trim();if(!name||!url)return;const r=await api('/api/clients',{method:'POST',body:JSON.stringify({name,url,desc,thumb})});if(r.ok){e.target.reset();toast('Client ajouté');loadClients()}else toast('Erreur')});
 document.addEventListener('click',async e=>{const id=e.target.dataset.cdel;if(id&&confirm('Supprimer ce client ?')){await api('/api/clients/'+id,{method:'DELETE'});clients=clients.filter(x=>x.id!=id);drawClients();toast('Supprimé')}});
 $('#showClients').onclick=()=>{const p=$('#clientsPanel');$('#teamPanel').classList.add('hidden');p.classList.toggle('hidden');if(!p.classList.contains('hidden'))loadClients()};
-$('#showClientsM').onclick=()=>{const p=$('#clientsPanel');p.classList.add('hidden');$('#teamPanel').classList.add('hidden');p.classList.toggle('hidden');if(!p.classList.contains('hidden'))loadClients();window.scrollTo(0,0)};
+$('#showClientsM').onclick=()=>{closeDrawer();const p=$('#clientsPanel');p.classList.add('hidden');$('#teamPanel').classList.add('hidden');p.classList.toggle('hidden');if(!p.classList.contains('hidden'))loadClients();window.scrollTo(0,0)};
 /* ---------- team ---------- */
 let team=[];
 async function loadTeam(){const r=await api('/api/team');if(r.ok){team=await r.json();drawTeam()}}
@@ -42,6 +42,11 @@ function drawTeam(){const el=$('#teamList');el.innerHTML=team.length?team.map(m=
 $('#tf').addEventListener('submit',async e=>{e.preventDefault();const name=$('#tn').value.trim(),role=$('#tr').value.trim(),photo=$('#tp').value.trim();if(!name)return;const r=await api('/api/team',{method:'POST',body:JSON.stringify({name,role,photo})});if(r.ok){e.target.reset();toast('Membre ajouté');loadTeam()}else toast('Erreur')});
 document.addEventListener('click',async e=>{const id=e.target.dataset.tdel;if(id&&confirm('Supprimer ce membre ?')){await api('/api/team/'+id,{method:'DELETE'});team=team.filter(x=>x.id!=id);drawTeam();toast('Supprimé')}});
 $('#showTeam').onclick=()=>{const p=$('#teamPanel');$('#clientsPanel').classList.add('hidden');p.classList.toggle('hidden');if(!p.classList.contains('hidden'))loadTeam()};
-$('#showTeamM').onclick=()=>{const p=$('#teamPanel');p.classList.add('hidden');$('#clientsPanel').classList.add('hidden');p.classList.toggle('hidden');if(!p.classList.contains('hidden'))loadTeam();window.scrollTo(0,0)};
+$('#showTeamM').onclick=()=>{closeDrawer();const p=$('#teamPanel');p.classList.add('hidden');$('#clientsPanel').classList.add('hidden');p.classList.toggle('hidden');if(!p.classList.contains('hidden'))loadTeam();window.scrollTo(0,0)};
+/* ---------- mobile drawer ---------- */
+function openDrawer(){$('#drawer').classList.remove('-translate-x-full');$('#drawerOverlay').classList.remove('hidden');$('#burger').setAttribute('aria-expanded','true')}
+function closeDrawer(){$('#drawer').classList.add('-translate-x-full');$('#drawerOverlay').classList.add('hidden');$('#burger').setAttribute('aria-expanded','false')}
+$('#burger').onclick=()=>$('#drawer').classList.contains('-translate-x-full')?openDrawer():closeDrawer();
+$('#drawerOverlay').onclick=closeDrawer;
 if(pw)load();
 })();
