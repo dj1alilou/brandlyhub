@@ -43,6 +43,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;opacity:.07
 .burger i:nth-child(1){transform:translateY(-6px)}.burger i:nth-child(3){transform:translateY(6px)}
 .burger.open i:nth-child(1){transform:rotate(45deg)}.burger.open i:nth-child(2){opacity:0}.burger.open i:nth-child(3){transform:rotate(-45deg)}
 #menu{position:fixed;inset:0;z-index:110;background:var(--surf);clip-path:circle(0 at calc(100% - 40px) 36px);visibility:hidden;display:flex;flex-direction:column;justify-content:center;padding:6rem 2rem 2rem}
+.menu-close{position:absolute;top:1.25rem;inset-inline-end:1.25rem;width:44px;height:44px;border-radius:99px;background:rgba(255,255,255,.08);color:#fff;font-size:1.1rem;line-height:1;z-index:120;display:grid;place-items:center}
 [dir=rtl] #menu{clip-path:circle(0 at 40px 36px)}
 /* buttons */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.9rem 1.8rem;border-radius:99px;background:var(--g);color:#06120a;font-weight:800;transition:box-shadow .35s,background .3s;will-change:transform}

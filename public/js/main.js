@@ -98,6 +98,7 @@ const nav=$('.nav'),burger=$('.burger'),menu=$('#menu'),back=$('.back');let last
 function openMenu(){menuOpen=true;burger.classList.add('open');burger.setAttribute('aria-expanded','true');gsap.set(menu,{visibility:'visible',clipPath:`circle(0px at ${ox()} 36px)`});gsap.to(menu,{clipPath:`circle(150% at ${ox()} 36px)`,duration:.9,ease:'expo.inOut'});gsap.from('#menu a,#menu .lb',{y:60,opacity:0,stagger:.07,delay:.35,duration:.7,ease:'expo.out'});lenis&&lenis.stop()}
 function closeMenu(){if(!menuOpen)return;menuOpen=false;burger.classList.remove('open');burger.setAttribute('aria-expanded','false');gsap.to(menu,{clipPath:`circle(0px at ${ox()} 36px)`,duration:.7,ease:'expo.inOut',onComplete:()=>gsap.set(menu,{visibility:'hidden'})});lenis&&lenis.start()}
 burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
+$('#menuClose').addEventListener('click',closeMenu);
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&$(id);if(!t&&id!=='#top')return;e.preventDefault();closeMenu();const tgt=t||0;lenis?lenis.scrollTo(tgt,{offset:-60,duration:1.4}):scrollTo({top:t?t.offsetTop-60:0,behavior:'smooth'})}));
 addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>40);nav.classList.toggle('hide',y>last&&y>240&&!menuOpen);last=y;
  gsap.set('.progress',{scaleX:y/Math.max(1,document.documentElement.scrollHeight-innerHeight)});
