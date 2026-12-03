@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# secrets & environment
+.env
+
+# local data (now stored in MongoDB)
+data.json
+clients.json
+team.json
+
+# logs / misc
+*.log
+.DS_Store
