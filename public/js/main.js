@@ -149,7 +149,7 @@ function heroIn(){const hch=$$('#h1 .ch');return gsap.timeline()
  .from('.chair',{yPercent:100,opacity:0,stagger:.05,duration:.9,ease:'elastic.out(1,.6)'},'-=.6')}
 setLang('en');
 const L=$('#loader'),MOBILE=matchMedia('(max-width:767px)').matches;
-if(RM||MOBILE){L.remove();lenis&&lenis.start();requestAnimationFrame(()=>setTimeout(initScroll,60))}else{
+if(RM){L.remove();lenis&&lenis.start();requestAnimationFrame(()=>setTimeout(initScroll,60))}else{
  const path=$('path',L),len=path.getTotalLength(),c={v:0},lc=$('.l-count');path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
  gsap.timeline({onComplete:()=>{L.remove();lenis&&lenis.start();requestAnimationFrame(()=>setTimeout(initScroll,60))}})
  .to(path,{strokeDashoffset:0,duration:1.4,ease:'power2.inOut'})
