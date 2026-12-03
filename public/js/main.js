@@ -148,8 +148,8 @@ function heroIn(){const hch=$$('#h1 .ch');return gsap.timeline()
  .from('.hero-p',{y:30,opacity:0,duration:.8},'-=.6').from('.hero-b>*',{y:30,opacity:0,stagger:.12,duration:.7,ease:'back.out(1.7)'},'-=.5')
  .from('.chair',{yPercent:100,opacity:0,stagger:.05,duration:.9,ease:'elastic.out(1,.6)'},'-=.6')}
 setLang('en');
-const L=$('#loader');
-if(RM){L.remove();initScroll()}else{
+const L=$('#loader'),MOBILE=matchMedia('(max-width:767px)').matches;
+if(RM||MOBILE){L.remove();lenis&&lenis.start();initScroll()}else{
  const path=$('path',L),len=path.getTotalLength(),c={v:0},lc=$('.l-count');path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
  gsap.timeline({onComplete:()=>{L.remove();lenis&&lenis.start();initScroll()}})
  .to(path,{strokeDashoffset:0,duration:1.4,ease:'power2.inOut'})
