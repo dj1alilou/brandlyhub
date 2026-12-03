@@ -148,13 +148,14 @@ function heroIn(){const hch=$$('#h1 .ch');return gsap.timeline()
  .from('.hero-p',{y:30,opacity:0,duration:.8},'-=.6').from('.hero-b>*',{y:30,opacity:0,stagger:.12,duration:.7,ease:'back.out(1.7)'},'-=.5')
  .from('.chair',{yPercent:100,opacity:0,stagger:.05,duration:.9,ease:'elastic.out(1,.6)'},'-=.6')}
 setLang('en');
-const L=$('#loader'),MOBILE=matchMedia('(max-width:767px)').matches;
+const L=$('#loader');
 if(RM){L.remove();lenis&&lenis.start();requestAnimationFrame(()=>setTimeout(initScroll,60))}else{
  const path=$('path',L),len=path.getTotalLength(),c={v:0},lc=$('.l-count');path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
- gsap.timeline({onComplete:()=>{L.remove();lenis&&lenis.start();requestAnimationFrame(()=>setTimeout(initScroll,60))}})
+ function reveal(){gsap.timeline({onComplete:()=>{L.remove();lenis&&lenis.start()}})
+  .to('.curtain.t',{yPercent:-101,duration:.9,ease:'expo.inOut'},'<.1').to('.curtain.b',{yPercent:101,duration:.9,ease:'expo.inOut'},'<')
+  .add(heroIn,'-=.5')}
+ gsap.timeline({onComplete:()=>{initScroll();reveal()}})
  .to(path,{strokeDashoffset:0,duration:1.4,ease:'power2.inOut'})
  .to(c,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:()=>lc.textContent=Math.round(c.v)},0)
- .to('.l-in',{opacity:0,y:-30,duration:.5},'+=.1')
- .to('.curtain.t',{yPercent:-101,duration:.9,ease:'expo.inOut'},'<.1').to('.curtain.b',{yPercent:101,duration:.9,ease:'expo.inOut'},'<')
- .add(heroIn,'-=.5')}
+ .to('.l-in',{opacity:0,y:-30,duration:.5},'+=.1')}
 })();
