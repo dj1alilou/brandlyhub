@@ -1,9 +1,9 @@
 (()=>{
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches,MOBILE=matchMedia('(max-width:767px)').matches;
 gsap.registerPlugin(ScrollTrigger);
 let lenis=null,menuOpen=false;
-if(!RM){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
+if(!RM&&!MOBILE){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
 
 /* ---------- helpers ---------- */
 function split(el){const t=el.textContent.trim();el.setAttribute('aria-label',t);
@@ -143,8 +143,8 @@ function initScroll(){
  ScrollTrigger.refresh()}
 
 /* ---------- loader + hero intro ---------- */
-function heroIn(){const hch=$$('#h1 .ch');return gsap.timeline()
- .from(hch,{yPercent:110,rotateX:-90,opacity:0,filter:'blur(12px)',stagger:.025,duration:1,ease:'expo.out',transformOrigin:'0 100%'})
+function heroIn(){const hch=$$('#h1 .ch'),M=matchMedia('(max-width:767px)').matches;return gsap.timeline()
+ .from(hch,M?{yPercent:60,opacity:0,stagger:.015,duration:.6,ease:'expo.out',transformOrigin:'0 100%'}:{yPercent:110,rotateX:-90,opacity:0,filter:'blur(12px)',stagger:.025,duration:1,ease:'expo.out',transformOrigin:'0 100%'})
  .from('.hero-p',{y:30,opacity:0,duration:.8},'-=.6').from('.hero-b>*',{y:30,opacity:0,stagger:.12,duration:.7,ease:'back.out(1.7)'},'-=.5')
  .from('.chair',{yPercent:100,opacity:0,stagger:.05,duration:.9,ease:'elastic.out(1,.6)'},'-=.6')}
 setLang('en');
