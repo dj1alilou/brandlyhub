@@ -164,4 +164,8 @@ a,.btn,.card,.lnk,.client,.person,.faq-q,.tab{transition:transform .45s var(--ea
 .t-lg .g{background:linear-gradient(90deg,var(--g),#8fe3a6,var(--g));background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
 @keyframes shimmer{to{background-position:200% center}}
 .bento .card,.steps .step,.stat,.person{will-change:transform}
+.step .dot{animation:dotpulse 2.6s ease-in-out infinite}
+@keyframes dotpulse{0%,100%{box-shadow:0 0 0 0 rgba(63,174,90,.5)}50%{box-shadow:0 0 0 10px rgba(63,174,90,0)}}
+.step:hover .dot{background:var(--g);color:#06120a;transform:scale(1.12)}
+.step .dot{transition:transform .4s var(--ease),background .4s,color .4s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.mani .w{opacity:1}}

@@ -141,6 +141,7 @@ function initScroll(){
  ScrollTrigger.matchMedia({'(min-width:768px)':()=>{const tr=$('.hs-track');gsap.to(tr,{x:()=>(document.dir==='rtl'?1:-1)*(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.hs',pin:true,scrub:1,end:()=>'+='+tr.scrollWidth,invalidateOnRefresh:true}})}});
  const lp=$('.line-svg path');lp.style.strokeDasharray=100;lp.style.strokeDashoffset=100;gsap.to(lp,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.steps',start:'top 70%',end:'bottom 70%',scrub:true}});
  $$('.step .dot').forEach(d=>gsap.from(d,{scale:0,duration:1,ease:'elastic.out(1,.5)',scrollTrigger:{trigger:d,start:'top 85%',once:true}}));
+  gsap.from('.step',{x:document.dir==='rtl'?50:-50,opacity:0,stagger:.16,duration:.85,ease:'expo.out',scrollTrigger:{trigger:'.steps',start:'top 82%',once:true}});
  $$('.ring .fg').forEach(c=>{c.style.strokeDasharray=264;c.style.strokeDashoffset=264});
  $$('[data-n]').forEach(el=>{const n=+el.dataset.n,o={v:0};ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>{gsap.to(o,{v:n,duration:2,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)});const c=el.parentElement.querySelector('.fg');gsap.to(c,{strokeDashoffset:264*(1-n/(+el.dataset.max||n)),duration:2,ease:'power2.out'})}})});
  gsap.fromTo('.big-foot',{xPercent:-8},{xPercent:8,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',scrub:true}});
