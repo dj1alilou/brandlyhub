@@ -25,6 +25,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;opacity:.07
 .l-in{position:relative;z-index:2;text-align:center}
 .l-in svg path{stroke:var(--g);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .l-count{font:800 clamp(3rem,10vw,6rem)/1 "Space Grotesk",sans-serif;margin-top:1rem;font-variant-numeric:tabular-nums}
+.l-logo{width:clamp(120px,40vw,180px);height:auto;display:block;margin:0 auto;opacity:0}
 /* cursor */
 .cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:150;border-radius:50%;display:none}
 .cur-dot{width:8px;height:8px;margin:-4px;background:var(--g)}
