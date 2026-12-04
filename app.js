@@ -109,6 +109,7 @@ app.post('/api/team',auth,async(q,s)=>{
   await connectDB();
   const{name,role,photo}=q.body||{};
   if(!name)return s.status(400).json({error:'Nom requis.'});
+  if(photo&&String(photo).length>3000000)return s.status(413).json({error:'Image trop lourde (max 2 Mo).'});
   const m={id:Date.now(),name:String(name).slice(0,80),role:String(role||'').slice(0,80),photo:String(photo||'').slice(0,8000000)};
   await Team.create(m);s.json({ok:true,id:m.id});
 });
