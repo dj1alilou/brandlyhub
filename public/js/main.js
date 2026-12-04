@@ -147,7 +147,7 @@ function heroIn(){const hch=$$('#h1 .ch'),M=matchMedia('(max-width:767px)').matc
  .from('.chair',{yPercent:100,opacity:0,stagger:.05,duration:.9,ease:'elastic.out(1,.6)'},'-=.6')}
 setLang('en');
 const L=$('#loader');
-if(RM){L.remove();lenis&&lenis.start();requestAnimationFrame(()=>setTimeout(initScroll,60))}else{
+if(RM||MOBILE){L.remove();lenis&&lenis.start();heroIn();requestAnimationFrame(()=>setTimeout(initScroll,60))}else{
  const path=$('path',L),len=path.getTotalLength(),c={v:0},lc=$('.l-count');path.style.strokeDasharray=len;path.style.strokeDashoffset=len;
  function reveal(){gsap.timeline({onComplete:()=>{L.remove();lenis&&lenis.start()}})
   .to('.curtain.t',{yPercent:-101,duration:.9,ease:'expo.inOut'},'<.1').to('.curtain.b',{yPercent:101,duration:.9,ease:'expo.inOut'},'<')
