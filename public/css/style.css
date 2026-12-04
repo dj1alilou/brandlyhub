@@ -67,7 +67,7 @@ a:hover>.ic,button:hover>.ic,.card:hover .ic{transform:translate(2px,-2px) rotat
 .chair.near{height:70%;background:#3b4a3f}
 .chair.on{height:100%;background:var(--g);box-shadow:0 0 70px rgba(63,174,90,.6)}
 /* marquee */
-.marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.08);background:var(--surf)}
+.marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.08);background:var(--surf);transform:rotate(-2deg) scale(1.05);transform-origin:center}
 .mq-track{display:flex;width:max-content;gap:3rem;padding-block:1.1rem;font:800 clamp(1.3rem,3vw,2.2rem) "Space Grotesk",sans-serif;text-transform:uppercase;color:rgba(197,217,181,.55);will-change:transform}
 .mq-track b{color:var(--g)}
 /* manifesto */
