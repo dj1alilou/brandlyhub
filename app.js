@@ -15,9 +15,13 @@ const clientSchema=new mongoose.Schema({
 const teamSchema=new mongoose.Schema({
   id:Number,name:String,role:String,photo:String
 },{versionKey:false});
+const testimonialSchema=new mongoose.Schema({
+  id:Number,name:String,text:String,role:String
+},{versionKey:false});
 const Lead=mongoose.model('Lead',leadSchema);
 const Client=mongoose.model('Client',clientSchema);
 const Team=mongoose.model('Team',teamSchema);
+const Testimonial=mongoose.model('Testimonial',testimonialSchema);
 
 /* ---------- helpers ---------- */
 const isImg=u=>/^https?:\/\/.+\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(u||'');
@@ -118,6 +122,25 @@ app.patch('/api/team/:id',auth,async(q,s)=>{
   await m.save();s.json(m);
 });
 app.delete('/api/team/:id',auth,async(q,s)=>{await connectDB();await Team.deleteOne({id:+q.params.id});s.json({ok:true})});
+
+app.get('/api/testimonials',async(q,s)=>{await connectDB();s.json(await Testimonial.find())});
+app.post('/api/testimonials',auth,async(q,s)=>{
+  await connectDB();
+  const{name,text,role}=q.body||{};
+  if(!name||!text)return s.status(400).json({error:'Nom et texte requis.'});
+  const m={id:Date.now(),name:String(name).slice(0,80),text:String(text).slice(0,500),role:String(role||'').slice(0,80)};
+  await Testimonial.create(m);s.json({ok:true,id:m.id});
+});
+app.patch('/api/testimonials/:id',auth,async(q,s)=>{
+  await connectDB();
+  const m=await Testimonial.findOne({id:+q.params.id});if(!m)return s.sendStatus(404);
+  const{name,text,role}=q.body||{};
+  if(name!=null)m.name=String(name).slice(0,80);
+  if(text!=null)m.text=String(text).slice(0,500);
+  if(role!=null)m.role=String(role).slice(0,80);
+  await m.save();s.json(m);
+});
+app.delete('/api/testimonials/:id',auth,async(q,s)=>{await connectDB();await Testimonial.deleteOne({id:+q.params.id});s.json({ok:true})});
 
 module.exports=app;
 module.exports.connectDB=connectDB;

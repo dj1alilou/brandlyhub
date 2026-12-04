@@ -107,10 +107,16 @@ back.addEventListener('click',()=>lenis?lenis.scrollTo(0,{duration:1.6}):scrollT
 $$('.faq-i').forEach(it=>{const q=$('.faq-q',it),a=$('.faq-a',it);q.addEventListener('click',()=>{const o=it.classList.toggle('open');q.setAttribute('aria-expanded',o);gsap.to(a,{height:o?'auto':0,duration:.6,ease:'power3.out'});if(o)gsap.from($('p',a),{y:14,opacity:0,duration:.6,delay:.1});setTimeout(()=>ScrollTrigger.refresh(),700)})});
 
 /* ---------- testimonials carousel ---------- */
-const car=$('.car'),tk=$('.car-track'),sl=$$('.slide'),dots=$('.dots');let ci=0,sx=0,drag=false;
-sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.addEventListener('click',()=>go(i));dots.append(b)});
-function go(i){ci=Math.max(0,Math.min(sl.length-1,i));const s=sl[ci];gsap.to(tk,{x:-(s.offsetLeft-(car.clientWidth-s.offsetWidth)/2),duration:.8,ease:'expo.out'});sl.forEach((e,k)=>e.classList.toggle('act',k===ci));$$('button',dots).forEach((b,k)=>b.classList.toggle('act',k===ci))}
-car.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX});addEventListener('pointerup',e=>{if(!drag)return;drag=false;const d=e.clientX-sx;if(Math.abs(d)>50)go(ci+(d<0?1:-1))});addEventListener('resize',()=>go(ci));go(0);
+const car=$('.car'),tk=$('.car-track'),dots=$('.dots');let sl=[],ci=0,sx=0,drag=false;
+function buildDots(){dots.innerHTML='';sl.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.addEventListener('click',()=>go(i));dots.append(b)})}
+function go(i){if(!sl.length)return;ci=Math.max(0,Math.min(sl.length-1,i));const s=sl[ci];gsap.to(tk,{x:-(s.offsetLeft-(car.clientWidth-s.offsetWidth)/2),duration:.8,ease:'expo.out'});sl.forEach((e,k)=>e.classList.toggle('act',k===ci));$$('button',dots).forEach((b,k)=>b.classList.toggle('act',k===ci))}
+car.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX});addEventListener('pointerup',e=>{if(!drag)return;drag=false;const d=e.clientX-sx;if(Math.abs(d)>50)go(ci+(d<0?1:-1))});addEventListener('resize',()=>go(ci));
+async function loadTestimonials(){
+ let list=[];try{const r=await fetch('/api/testimonials');if(r.ok)list=await r.json()}catch{}
+ tk.innerHTML=list.map(t=>`<figure class="slide card"><blockquote class="text-xl">${esc(t.text)}</blockquote><figcaption class="mute mt-4">${esc(t.name)}${t.role?' · '+esc(t.role):''}</figcaption></figure>`).join('');
+ sl=$$('.slide');buildDots();go(0);
+}
+loadTestimonials();
 
 /* ---------- form ---------- */
 function burst(el){const q=el.getBoundingClientRect();for(let i=0;i<26;i++){const p=document.createElement('i');p.className='pt';p.style.left=q.left+q.width/2+'px';p.style.top=q.top+q.height/2+'px';document.body.append(p);gsap.to(p,{x:gsap.utils.random(-130,130),y:gsap.utils.random(-130,130),opacity:0,scale:0,duration:1,ease:'power3.out',onComplete:()=>p.remove()})}}
