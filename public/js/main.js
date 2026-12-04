@@ -53,14 +53,12 @@ async function loadClients(){
  const tr=$('#clientsTrack');if(!tr)return;
  try{const r=await fetch('/api/clients');if(r.ok)clientList=await r.json()}catch{clientList=[]}
  tr.innerHTML=clientList.map((c,i)=>`<button class="card client ig-card" data-ig="${i}"><div class="ig-head"><h3 class="text-2xl">${esc(c.name)}</h3>${c.desc?`<p class="mute text-sm">${esc(c.desc)}</p>`:''}<span class="ig-play">▶</span></div><div class="ig-thumb">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:'<span class="ig-ig">Instagram</span>'}</div></button>`).join('');
- if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
 loadClients();
 async function loadTeam(){
  const g=$('#teamGrid');if(!g)return;
  let list=[];try{const r=await fetch('/api/team');if(r.ok)list=await r.json()}catch{}
  g.innerHTML=list.map((m,i)=>`<div class="person"><div class="ph"${i%2?'':' data-par="-4"'}>${m.photo?`<img src="${esc(m.photo)}" alt="" loading="lazy">`:'<span>Photo</span>'}</div><b class="block mt-3">${esc(m.name)}</b><span class="mute text-sm">${esc(m.role)}</span></div>`).join('');
- if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
 loadTeam();
 $('#igClose').addEventListener('click',closeIg);
@@ -126,10 +124,6 @@ const f=$('#f');f.addEventListener('submit',async e=>{e.preventDefault();const b
 
 /* ---------- scroll animations (after loader) ---------- */
 function initScroll(){
- if(MOBILE){
-  $$('[data-n]').forEach(el=>{const n=+el.dataset.n;el.textContent=n;const c=el.parentElement.querySelector('.fg');if(c){c.style.strokeDasharray=264;c.style.strokeDashoffset=264*(1-n/(+el.dataset.max||n))}});
-  return;
- }
  const m=$('.mani');m.innerHTML=m.textContent.trim().split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
  if(!RM)gsap.to('.mani .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:m,start:'top 80%',end:'bottom 45%',scrub:true}});
  if(RM)return;
