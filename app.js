@@ -18,10 +18,14 @@ const teamSchema=new mongoose.Schema({
 const testimonialSchema=new mongoose.Schema({
   id:Number,name:String,text:String,role:String
 },{versionKey:false});
+const partnerSchema=new mongoose.Schema({
+  id:Number,name:String,url:String,logo:String
+},{versionKey:false});
 const Lead=mongoose.model('Lead',leadSchema);
 const Client=mongoose.model('Client',clientSchema);
 const Team=mongoose.model('Team',teamSchema);
 const Testimonial=mongoose.model('Testimonial',testimonialSchema);
+const Partner=mongoose.model('Partner',partnerSchema);
 
 /* ---------- helpers ---------- */
 const isImg=u=>/^https?:\/\/.+\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(u||'');
@@ -144,6 +148,26 @@ app.patch('/api/testimonials/:id',auth,async(q,s)=>{
   await m.save();s.json(m);
 });
 app.delete('/api/testimonials/:id',auth,async(q,s)=>{await connectDB();await Testimonial.deleteOne({id:+q.params.id});s.json({ok:true})});
+
+app.get('/api/partners',async(q,s)=>{await connectDB();s.json(await Partner.find())});
+app.post('/api/partners',auth,async(q,s)=>{
+  await connectDB();
+  const{name,url,logo}=q.body||{};
+  if(!name||!url)return s.status(400).json({error:'Nom et lien requis.'});
+  if(logo&&String(logo).length>3000000)return s.status(413).json({error:'Logo trop lourd (max 2 Mo).'});
+  const m={id:Date.now(),name:String(name).slice(0,80),url:String(url).slice(0,300),logo:String(logo||'').slice(0,8000000)};
+  await Partner.create(m);s.json({ok:true,id:m.id});
+});
+app.patch('/api/partners/:id',auth,async(q,s)=>{
+  await connectDB();
+  const m=await Partner.findOne({id:+q.params.id});if(!m)return s.sendStatus(404);
+  const{name,url,logo}=q.body||{};
+  if(name!=null)m.name=String(name).slice(0,80);
+  if(url!=null)m.url=String(url).slice(0,300);
+  if(logo!=null){if(String(logo).length>3000000)return s.status(413).json({error:'Logo trop lourd (max 2 Mo).'});m.logo=String(logo).slice(0,8000000)}
+  await m.save();s.json(m);
+});
+app.delete('/api/partners/:id',auth,async(q,s)=>{await connectDB();await Partner.deleteOne({id:+q.params.id});s.json({ok:true})});
 
 module.exports=app;
 module.exports.connectDB=connectDB;

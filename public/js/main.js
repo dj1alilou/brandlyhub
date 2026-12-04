@@ -19,6 +19,7 @@ const D={
   mani:'We are not here to impress. We are here to connect. One bold idea is enough to stand out from the crowd.',
   srvTitle:'What we <span class="g">do</span>',srv1t:'Social media',srv1d:'A clear plan and a steady rhythm so your page works for you.',srv2t:'Branding',srv2d:'Identities that look like no other.',srv3t:'Video',srv3d:'Shooting and editing videos that hold attention.',srv4t:'Copywriting',srv4d:'Words that sell, not just fill space.',srv5t:'Advertising (Ads)',srv5d:'From the first click to the message received.',
   cliTitle:'They already <span class="g">stand out</span>',cli1d:'Language school',cli2d:'Wholesale perfumed oils',cli3d:'Stationery, Sétif',cli4d:'Coffee, brunch &amp; bakery',cli5d:'Chocolate trade show',cli6d:'Airport delivery',
+  parTitle:'Brands we <span class="g">worked with</span>',
   metTitle:'Our <span class="g">method</span>',st1t:'Diagnosis',st1d:'We understand your business, your audience, your competition.',st2t:'Strategy',st2d:'A clear plan that sells, not just content.',st3t:'Production',st3d:'Photo, video, design and copy by the same team.',st4t:'Results',st4d:'We measure, we adjust, we grow.',
   stat1:'clients accompanied',stat2:'services under one roof',stat3:'experts in the team',stat4:'languages: AR, EN',
   tt:'One team, from idea to <span class="g">publication</span>',namePh:'First Last',role1:'Photographer',role2:'Designer',role3:'On-camera talent',role4:'Role to confirm',
@@ -31,6 +32,7 @@ const D={
   mani:'لسنا هنا لإثارة الإعجاب، بل للتواصل. فكرة جريئة واحدة تكفي لتتميّز عن الحشد.',
   srvTitle:'ما <span class="g">نفعله</span>',srv1t:'وسائل التواصل',srv1d:'خطة واضحة وإيقاع منتظم لتعمل صفحتك لصالحك.',srv2t:'الهوية البصرية',srv2d:'هويات لا تشبه أي هوية أخرى.',srv3t:'فيديو',srv3d:'تصوير ومونتاج فيديوهات تحبس الانتباه.',srv4t:'كتابة المحتوى',srv4d:'نصوص تبيع، لا مجرد كلمات تملأ الفراغ.',srv5t:'الإعلانات (Ads)',srv5d:'من النقرة الأولى إلى الرسالة المستلمة.',
   cliTitle:'هم بالفعل <span class="g">يتفوّقون</span>',cli1d:'مدرسة لغات',cli2d:'زيوت عطرية بالجملة',cli3d:'قرطاسية، سطيف',cli4d:'قهوة، برنش ومخبوزات',cli5d:'معرض الشوكولاتة',cli6d:'التوصيل إلى المطار',
+  parTitle:'علامات <span class="g">عملنا معها</span>',
   metTitle:'<span class="g">منهجنا</span>',st1t:'التشخيص',st1d:'نفهم نشاطك وجمهورك ومنافسيك.',st2t:'الاستراتيجية',st2d:'خطة واضحة تبيع، لا مجرد محتوى.',st3t:'الإنتاج',st3d:'تصوير وفيديو وتصميم وكتابة من الفريق نفسه.',st4t:'النتائج',st4d:'نقيس، نعدّل، ننمو.',
   stat1:'عميل تمت مرافقته',stat2:'خدمات تحت سقف واحد',stat3:'خبراء في الفريق',stat4:'اللغات: AR، EN',
   tt:'فريق واحد، من الفكرة إلى <span class="g">النشر</span>',namePh:'الاسم الكامل',role1:'مصوّر',role2:'مصمّم',role3:'وجه على الشاشة',role4:'الدور قيد التأكيد',
@@ -55,6 +57,13 @@ async function loadClients(){
  tr.innerHTML=clientList.map((c,i)=>`<button class="card client ig-card" data-ig="${i}"><div class="ig-head"><h3 class="text-2xl">${esc(c.name)}</h3>${c.desc?`<p class="mute text-sm">${esc(c.desc)}</p>`:''}<span class="ig-play">▶</span></div><div class="ig-thumb">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:'<span class="ig-ig">Instagram</span>'}</div></button>`).join('');
 }
 loadClients();
+async function loadPartners(){
+ const w=$('#partnerWall');if(!w)return;
+ let list=[];try{const r=await fetch('/api/partners');if(r.ok)list=await r.json()}catch{}
+ const only=list.filter(p=>p.logo);
+ w.innerHTML=only.length?only.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}"><img src="${esc(p.logo)}" alt="${esc(p.name)}" loading="lazy"></a>`).join(''):'';
+}
+loadPartners();
 async function loadTeam(){
  const g=$('#teamGrid');if(!g)return;
  let list=[];try{const r=await fetch('/api/team');if(r.ok)list=await r.json()}catch{}
