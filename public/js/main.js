@@ -126,6 +126,10 @@ const f=$('#f');f.addEventListener('submit',async e=>{e.preventDefault();const b
 
 /* ---------- scroll animations (after loader) ---------- */
 function initScroll(){
+ if(MOBILE){
+  $$('[data-n]').forEach(el=>{const n=+el.dataset.n;el.textContent=n;const c=el.parentElement.querySelector('.fg');if(c){c.style.strokeDasharray=264;c.style.strokeDashoffset=264*(1-n/(+el.dataset.max||n))}});
+  return;
+ }
  const m=$('.mani');m.innerHTML=m.textContent.trim().split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
  if(!RM)gsap.to('.mani .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:m,start:'top 80%',end:'bottom 45%',scrub:true}});
  if(RM)return;
