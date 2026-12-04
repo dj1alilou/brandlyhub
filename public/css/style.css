@@ -70,9 +70,6 @@ a:hover>.ic,button:hover>.ic,.card:hover .ic{transform:translate(2px,-2px) rotat
 .marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.08);background:var(--surf);transform:rotate(-2deg) scale(1.05);transform-origin:center}
 .mq-track{display:flex;width:max-content;gap:3rem;padding-block:1.1rem;font:800 clamp(1.3rem,3vw,2.2rem) "Space Grotesk",sans-serif;text-transform:uppercase;color:rgba(197,217,181,.55);will-change:transform}
 .mq-track b{color:var(--g)}
-.logo-wall{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center;justify-content:center}
-.logo-wall img{height:56px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .4s,opacity .4s}
-.logo-wall img:hover{filter:none;opacity:1}
 /* manifesto */
 .mani .w{opacity:.18;transition:none}
 /* cards */
@@ -142,4 +139,29 @@ a:hover>.ic,button:hover>.ic,.card:hover .ic{transform:translate(2px,-2px) rotat
 @media(max-width:767px){.cta-bar{position:fixed;inset-inline:0;bottom:0;z-index:99;display:flex;gap:.6rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(11,15,12,.85);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.08)}.cta-bar .btn{flex:1;justify-content:center;padding-inline:1rem}.wa{display:none}body{padding-bottom:76px}}
 .back{position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:98;width:48px;height:48px;opacity:0;pointer-events:none}
 .big-foot{font:800 clamp(3rem,17vw,16rem)/.85 "Space Grotesk";text-transform:uppercase;color:rgba(197,217,181,.08);white-space:nowrap;text-align:center}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mani .w{opacity:1}}
+/* ---------- liveliness: smooth transitions & hover ---------- */
+html{scroll-behavior:smooth}
+a,.btn,.card,.lnk,.client,.person,.faq-q,.tab{transition:transform .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease),color .3s}
+.btn{position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px -12px rgba(63,174,90,.55)}
+.btn:active{transform:translateY(-1px) scale(.98)}
+.btn.ghost:hover{box-shadow:0 14px 34px -14px rgba(63,174,90,.4)}
+.card:hover{transform:translateY(-6px);border-color:rgba(63,174,90,.5);box-shadow:0 22px 48px -20px rgba(0,0,0,.65)}
+.lnk{position:relative}
+.lnk::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+[dir=rtl] .lnk::after{transform-origin:right}
+.lnk:hover::after{transform:scaleX(1)}
+.client img,.ig-thumb img{transition:transform .6s var(--ease)}
+.client:hover img,.ig-card:hover .ig-thumb img{transform:scale(1.06)}
+.person:hover .ph{transform:translateY(-4px)}
+.person .ph{transition:transform .5s var(--ease),filter .5s}
+.faq-q:hover{color:var(--g)}
+.tab:hover{background:rgba(255,255,255,.06)}
+/* floating blobs + gradient shimmer */
+.px .blob{animation:float 7s ease-in-out infinite}
+.px:nth-child(2) .blob{animation-duration:9s;animation-direction:reverse}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-26px,0)}}
+.t-lg .g{background:linear-gradient(90deg,var(--g),#8fe3a6,var(--g));background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
+.bento .card,.steps .step,.stat,.person{will-change:transform}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.mani .w{opacity:1}}

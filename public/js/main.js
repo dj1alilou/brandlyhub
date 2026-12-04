@@ -55,12 +55,6 @@ async function loadClients(){
  tr.innerHTML=clientList.map((c,i)=>`<button class="card client ig-card" data-ig="${i}"><div class="ig-head"><h3 class="text-2xl">${esc(c.name)}</h3>${c.desc?`<p class="mute text-sm">${esc(c.desc)}</p>`:''}<span class="ig-play">▶</span></div><div class="ig-thumb">${c.thumb?`<img src="${esc(c.thumb)}" alt="" loading="lazy">`:'<span class="ig-ig">Instagram</span>'}</div></button>`).join('');
 }
 loadClients();
-async function loadLogos(){
- const w=$('#logoWall');if(!w)return;
- let list=[];try{const r=await fetch('/api/clients');if(r.ok)list=await r.json()}catch{}
- w.innerHTML=list.filter(c=>c.logo).map(c=>`<img src="${esc(c.logo)}" alt="${esc(c.name)}" loading="lazy">`).join('');
-}
-loadLogos();
 async function loadTeam(){
  const g=$('#teamGrid');if(!g)return;
  let list=[];try{const r=await fetch('/api/team');if(r.ok)list=await r.json()}catch{}
