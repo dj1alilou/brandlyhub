@@ -55,7 +55,7 @@ async function connectDB(){
 
 /* ---------- app ---------- */
 app.set('trust proxy',1);
-app.use(express.json({limit:'20kb'}));
+app.use(express.json({limit:'6mb'}));
 app.use(express.static(PUBLIC_DIR));
 const auth=(q,s,n)=>q.get('x-admin')===PASS?n():s.status(401).json({error:'unauthorized'});
 const hits={};
@@ -109,7 +109,7 @@ app.post('/api/team',auth,async(q,s)=>{
   await connectDB();
   const{name,role,photo}=q.body||{};
   if(!name)return s.status(400).json({error:'Nom requis.'});
-  const m={id:Date.now(),name:String(name).slice(0,80),role:String(role||'').slice(0,80),photo:String(photo||'').slice(0,300)};
+  const m={id:Date.now(),name:String(name).slice(0,80),role:String(role||'').slice(0,80),photo:String(photo||'').slice(0,8000000)};
   await Team.create(m);s.json({ok:true,id:m.id});
 });
 app.patch('/api/team/:id',auth,async(q,s)=>{
@@ -118,7 +118,7 @@ app.patch('/api/team/:id',auth,async(q,s)=>{
   const{name,role,photo}=q.body||{};
   if(name!=null)m.name=String(name).slice(0,80);
   if(role!=null)m.role=String(role).slice(0,80);
-  if(photo!=null)m.photo=String(photo).slice(0,300);
+  if(photo!=null)m.photo=String(photo).slice(0,8000000);
   await m.save();s.json(m);
 });
 app.delete('/api/team/:id',auth,async(q,s)=>{await connectDB();await Team.deleteOne({id:+q.params.id});s.json({ok:true})});

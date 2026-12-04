@@ -31,7 +31,8 @@
  <form id="tf" class="grid gap-3 mt-4">
   <div class="field"><input id="tn" placeholder=" " required><label for="tn">Nom</label></div>
   <div class="field"><input id="tr" placeholder=" "><label for="tr">Rôle (ex. Photographe)</label></div>
-  <div class="field"><input id="tp" type="url" placeholder=" "><label for="tp">Photo (lien optionnel)</label></div>
+  <div class="field"><input id="tp" type="file" accept="image/*"><label for="tp">Photo (depuis l'appareil)</label></div>
+  <img id="tpPrev" class="hidden" style="width:64px;height:80px;object-fit:cover;border-radius:8px" alt="">
   <button class="btn justify-center">Ajouter</button>
  </form></div>
  <div id="teamList" class="grid gap-3"></div>
