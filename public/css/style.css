@@ -75,8 +75,8 @@ a:hover>.ic,button:hover>.ic,.card:hover .ic{transform:translate(2px,-2px) rotat
 .partner-wall{display:flex;flex-wrap:wrap;gap:2rem 3rem;align-items:center;justify-content:center}
 .partner-wall a{display:grid;place-items:center;width:120px;height:120px;padding:1rem;border-radius:20px;background:var(--surf);border:1px solid rgba(255,255,255,.08);transition:transform .45s var(--ease),border-color .45s,box-shadow .45s}
 .partner-wall a:hover{transform:translateY(-6px);border-color:rgba(63,174,90,.5);box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
-.partner-wall img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .4s,opacity .4s}
-.partner-wall a:hover img{filter:none;opacity:1}
+.partner-wall img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .4s var(--ease)}
+.partner-wall a:hover img{transform:scale(1.08)}
 /* manifesto */
 .mani .w{opacity:.18;transition:none}
 /* cards */
