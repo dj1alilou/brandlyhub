@@ -10,7 +10,7 @@ const leadSchema=new mongoose.Schema({
   status:{type:String,default:'new'},date:{type:Date,default:Date.now}
 },{versionKey:false});
 const clientSchema=new mongoose.Schema({
-  id:Number,name:String,url:String,desc:String,thumb:String
+  id:Number,name:String,url:String,desc:String,thumb:String,logo:String
 },{versionKey:false});
 const teamSchema=new mongoose.Schema({
   id:Number,name:String,role:String,photo:String
@@ -87,19 +87,21 @@ app.get('/api/clients',async(q,s)=>{
 });
 app.post('/api/clients',auth,async(q,s)=>{
   await connectDB();
-  const{name,url,desc,thumb}=q.body||{};
+  const{name,url,desc,thumb,logo}=q.body||{};
   if(!name||!url)return s.status(400).json({error:'Nom et lien requis.'});
-  const c={id:Date.now(),name:String(name).slice(0,80),url:String(url).slice(0,300),desc:String(desc||'').slice(0,120),thumb:String(thumb||'').slice(0,300)};
+  if(logo&&String(logo).length>3000000)return s.status(413).json({error:'Logo trop lourd (max 2 Mo).'});
+  const c={id:Date.now(),name:String(name).slice(0,80),url:String(url).slice(0,300),desc:String(desc||'').slice(0,120),thumb:String(thumb||'').slice(0,300),logo:String(logo||'').slice(0,8000000)};
   await resolveThumb(c);await Client.create(c);s.json({ok:true,id:c.id});
 });
 app.patch('/api/clients/:id',auth,async(q,s)=>{
   await connectDB();
   const c=await Client.findOne({id:+q.params.id});if(!c)return s.sendStatus(404);
-  const{name,url,desc,thumb}=q.body||{};
+  const{name,url,desc,thumb,logo}=q.body||{};
   if(name!=null)c.name=String(name).slice(0,80);
   if(url!=null)c.url=String(url).slice(0,300);
   if(desc!=null)c.desc=String(desc).slice(0,120);
   if(thumb!=null)c.thumb=String(thumb).slice(0,300);
+  if(logo!=null){if(String(logo).length>3000000)return s.status(413).json({error:'Logo trop lourd (max 2 Mo).'});c.logo=String(logo).slice(0,8000000)}
   await c.save();s.json(c);
 });
 app.delete('/api/clients/:id',auth,async(q,s)=>{await connectDB();await Client.deleteOne({id:+q.params.id});s.json({ok:true})});

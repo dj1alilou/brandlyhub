@@ -70,6 +70,9 @@ a:hover>.ic,button:hover>.ic,.card:hover .ic{transform:translate(2px,-2px) rotat
 .marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.08);background:var(--surf);transform:rotate(-2deg) scale(1.05);transform-origin:center}
 .mq-track{display:flex;width:max-content;gap:3rem;padding-block:1.1rem;font:800 clamp(1.3rem,3vw,2.2rem) "Space Grotesk",sans-serif;text-transform:uppercase;color:rgba(197,217,181,.55);will-change:transform}
 .mq-track b{color:var(--g)}
+.logo-wall{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;align-items:center;justify-content:center}
+.logo-wall img{height:56px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:filter .4s,opacity .4s}
+.logo-wall img:hover{filter:none;opacity:1}
 /* manifesto */
 .mani .w{opacity:.18;transition:none}
 /* cards */
