@@ -20,6 +20,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;opacity:.07
 .progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;z-index:120;box-shadow:0 0 12px var(--g)}
 [dir=rtl] .progress{transform-origin:right}
 #loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:all}
+@media(max-width:767px){#loader{display:none}}
 .curtain{position:absolute;inset-inline:0;height:50.5%;background:var(--surf);will-change:transform}
 .curtain.t{top:0}.curtain.b{bottom:0}
 .l-in{position:relative;z-index:2;text-align:center}
