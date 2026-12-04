@@ -27,8 +27,6 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;opacity:.07
 .l-in svg path{stroke:var(--g);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .l-count{font:800 clamp(3rem,10vw,6rem)/1 "Space Grotesk",sans-serif;margin-top:1rem;font-variant-numeric:tabular-nums}
 .brand-logo{height:2rem;width:auto;border-radius:6px;display:block}
-.hero-shift{margin-left:-1.75rem}
-[dir=rtl] .hero-shift{margin-left:0;margin-right:-1.75rem}
 /* cursor */
 .cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:150;border-radius:50%;display:none}
 .cur-dot{width:8px;height:8px;margin:-4px;background:var(--g)}
@@ -72,11 +70,6 @@ a:hover>.ic,button:hover>.ic,.card:hover .ic{transform:translate(2px,-2px) rotat
 .marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.08);background:var(--surf);transform:rotate(-2deg) scale(1.05);transform-origin:center}
 .mq-track{display:flex;width:max-content;gap:3rem;padding-block:1.1rem;font:800 clamp(1.3rem,3vw,2.2rem) "Space Grotesk",sans-serif;text-transform:uppercase;color:rgba(197,217,181,.55);will-change:transform}
 .mq-track b{color:var(--g)}
-.partner-wall{display:flex;flex-wrap:wrap;gap:2rem 3rem;align-items:center;justify-content:center}
-.partner-wall a{display:grid;place-items:center;width:120px;height:120px;padding:0;background:none;border:0;transition:transform .45s var(--ease)}
-.partner-wall a:hover{transform:translateY(-6px) scale(1.05)}
-.partner-wall img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .4s var(--ease)}
-.partner-wall a:hover img{transform:scale(1.08)}
 /* manifesto */
 .mani .w{opacity:.18;transition:none}
 /* cards */
